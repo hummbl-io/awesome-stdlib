@@ -1,8 +1,17 @@
 {
   "name": "awesome-stdlib",
-  "version": "1.0.0",
-  "description": "Python standard library examples to inspect and adapt; related packages are not equivalence claims",
+  "version": "1.1.0",
+  "description": "Standard library examples in Python and Go to inspect and adapt",
   "homepage": "https://github.com/hummbl-io/awesome-stdlib",
+  "language_recipes": {
+    "go": [
+      {
+        "id": "http-json",
+        "name": "HTTP JSON handler",
+        "directory": "recipes/go/http-json"
+      }
+    ]
+  },
   "recipes": [
     {
       "id": "http-json-client",
