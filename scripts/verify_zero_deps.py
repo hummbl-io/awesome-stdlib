@@ -104,6 +104,7 @@ def go_command(go_root: Path, *args: str) -> str:
         GOENV="off",
         GOFLAGS="",
         GOPROXY="off",
+        GONOPROXY="none",
         GOSUMDB="off",
         GOTOOLCHAIN="local",
         GOWORK="off",

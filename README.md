@@ -2,7 +2,7 @@
 
 # Awesome Stdlib [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20Runtime%20Deps-brightgreen)](scripts/verify_zero_deps.py) [![CI](https://github.com/hummbl-io/awesome-stdlib/actions/workflows/ci.yml/badge.svg)](https://github.com/hummbl-io/awesome-stdlib/actions)
 
-> Python and Go standard library examples to inspect and adapt, alongside a directory of related Python packages. Review each example for your application's requirements.
+> Python and Go standard library examples to inspect and adapt, alongside a directory of related Python packages. Examples are not drop-in equivalents or a certification of production readiness.
 
 *Batteries included. Fewer dependencies do not eliminate security or maintenance risks.*
 
@@ -37,7 +37,7 @@ In modern software engineering, AI agent swarms, defense systems, and fintech in
 2. **Dependency Churn**: Breaking trans-dependency updates across subagent microservices.
 3. **Audit Bloat**: Pulling 50,000 lines of untrusted third-party code for a 5-line utility.
 
-Standard libraries can support some use cases without third-party imports. Choose between a focused example and a maintained package by checking the behavior, limits and maintenance work your application requires. The related-package labels provide context for choosing a maintained package.
+Standard libraries can support some use cases without third-party imports. Choose between a focused example and a maintained package by checking the behavior, limits and maintenance work your application requires. The related-package labels in this catalog are context, not claims of equivalent APIs or guarantees.
 
 ---
 
@@ -304,7 +304,7 @@ python scripts/verify_zero_deps.py
 python -m unittest discover -s tests -v
 ```
 
-Use `--language python` to run the Python import check without Go, or `--language go` to verify only the Go recipes. The Python check inspects explicit imports in the README and registry. The Go check uses the standard toolchain with module downloads disabled, requires an empty third-party module graph, and requires a passing test for every Go recipe. These checks cover selected behavior on the tested platforms.
+Use `--language python` to run the Python import check without Go, or `--language go` to verify only the Go recipes. The Python check inspects explicit imports in the README and registry. The Go check uses the standard toolchain with module downloads disabled, requires an empty third-party module graph, and requires a passing test for every Go recipe. The Python AST check inspects explicit imports against `sys.stdlib_module_names`; it does not establish runtime safety, dependency behavior reached through dynamic loading, or functional equivalence with another package. Focused tests cover selected behavior rather than every recipe or supported platform. Read each example's notes and run the checks relevant to your application before reuse.
 
 The numeric cron example follows Sunday=0/7 and restricted day-of-month/day-of-week OR matching, as described in [crontab(5)](https://man7.org/linux/man-pages/man5/crontab.5.html); it excludes names and extended syntax. The HMAC example intentionally does not implement [RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html): Python JSON number serialization and key ordering are a different contract. Peers must agree on the same encoding and input types. A matching HMAC does not itself grant authority.
 
