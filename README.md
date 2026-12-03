@@ -2,7 +2,7 @@
 
 # Awesome Stdlib [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![Zero Dependencies](https://img.shields.io/badge/Dependencies-0%20Runtime%20Deps-brightgreen)](scripts/verify_zero_deps.py) [![CI](https://github.com/hummbl-io/awesome-stdlib/actions/workflows/ci.yml/badge.svg)](https://github.com/hummbl-io/awesome-stdlib/actions)
 
-> Python standard library examples to inspect and adapt, alongside a directory of related Python packages. Examples are not drop-in equivalents or a certification of production readiness.
+> Python and Go standard library examples to inspect and adapt, alongside a directory of related Python packages. Examples are not drop-in equivalents or a certification of production readiness.
 
 *Batteries included. Fewer dependencies do not eliminate security or maintenance risks.*
 
@@ -23,8 +23,9 @@
   - [Configuration & File Parsing](#configuration--file-parsing)
   - [Terminal & CLI Formatting](#terminal--cli-formatting)
 - [Modern Python Hidden Gems (3.11+)](#modern-python-hidden-gems-311)
+- [Go example](#go-example)
 - [Verified Zero-Dependency PyPI Packages](#verified-zero-dependency-pypi-packages)
-- [AST checks and focused tests](#ast-checks-and-focused-tests)
+- [Verification and tests](#verification-and-tests)
 - [Contributing](#contributing)
 
 ---
@@ -36,7 +37,7 @@ In modern software engineering, AI agent swarms, defense systems, and fintech in
 2. **Dependency Churn**: Breaking trans-dependency updates across subagent microservices.
 3. **Audit Bloat**: Pulling 50,000 lines of untrusted third-party code for a 5-line utility.
 
-The Python standard library can support some use cases without third-party imports. Choose between a focused example and a maintained package by checking the behavior, limits and maintenance work your application requires. The related-package labels in this catalog are context, not claims of equivalent APIs or guarantees.
+Standard libraries can support some use cases without third-party imports. Choose between a focused example and a maintained package by checking the behavior, limits and maintenance work your application requires. The related-package labels in this catalog are context, not claims of equivalent APIs or guarantees.
 
 ---
 
@@ -271,6 +272,14 @@ def render_table(rows: List[Dict[str, Any]], headers: List[str]) -> str:
 
 ---
 
+## Go example
+
+[HTTP JSON handler](recipes/go/http-json/handler.go) accepts a single JSON object sent by POST. The handler caps the body at 4 KiB, rejects trailing input and preserves large integers. The [tests](recipes/go/http-json/handler_test.go) exercise the handler in process with `net/http/httptest`.
+
+Copy the handler into your project or mount `http.HandlerFunc(httpjson.Handler)` on a route. It echoes caller-provided data. Choose the route, authentication and server timeouts for your deployment.
+
+The Go recipe requires Go 1.26 or newer. The directory in [registry.json](registry.json) points to the source and tests. Existing Python entries remain in `recipes`, and Go entries are in `language_recipes.go`.
+
 ## Verified Zero-Dependency PyPI Packages
 
 Production libraries on PyPI with **0 runtime dependencies**:
@@ -283,17 +292,19 @@ Production libraries on PyPI with **0 runtime dependencies**:
 
 ---
 
-## AST checks and focused tests
+## Verification and tests
 
-CI runs import checks and focused behavior tests. These have different scopes:
+Run from the repository root with Python 3.10 or newer and Go 1.26 or newer.
+
 ```bash
-# 1. AST Zero-Dependency Linter across README and registry.json (30 recipes)
+# Check Python imports and verify the Go module and recipe tests offline.
 python scripts/verify_zero_deps.py
 
-# 2. Focused recipe behavior and regression tests
+# Run the focused Python behavior and regression tests.
 python -m unittest discover -s tests -v
 ```
-The AST check inspects explicit imports against `sys.stdlib_module_names`; it does not establish runtime safety, dependency behavior reached through dynamic loading, or functional equivalence with another package. The registry contains 30 examples, but focused tests cover selected behavior rather than every recipe or supported platform. Read each example's notes and run the checks relevant to your application before reuse.
+
+Use `--language python` to run the Python import check without Go, or `--language go` to verify only the Go recipes. The Python check inspects explicit imports in the README and registry. The Go check uses the standard toolchain with module downloads disabled, requires an empty third-party module graph, and requires a passing test for every Go recipe. The Python AST check inspects explicit imports against `sys.stdlib_module_names`; it does not establish runtime safety, dependency behavior reached through dynamic loading, or functional equivalence with another package. Focused tests cover selected behavior rather than every recipe or supported platform. Read each example's notes and run the checks relevant to your application before reuse.
 
 The numeric cron example follows Sunday=0/7 and restricted day-of-month/day-of-week OR matching, as described in [crontab(5)](https://man7.org/linux/man-pages/man5/crontab.5.html); it excludes names and extended syntax. The HMAC example intentionally does not implement [RFC 8785 JCS](https://www.rfc-editor.org/rfc/rfc8785.html): Python JSON number serialization and key ordering are a different contract. Peers must agree on the same encoding and input types. A matching HMAC does not itself grant authority.
 
@@ -301,8 +312,7 @@ The numeric cron example follows Sunday=0/7 and restricted day-of-month/day-of-w
 
 ## Contributing
 
-Pull requests are welcome! All submissions must satisfy one rule:
-**Zero third-party runtime dependencies.** Every recipe must pass `verify_zero_deps.py`.
+Recipes must use only their language's standard library and pass `verify_zero_deps.py`. Put each Go recipe and its tests in its own directory under `recipes/go/` and add a matching entry to `language_recipes.go`.
 
 ---
 
