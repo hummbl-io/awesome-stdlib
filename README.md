@@ -63,14 +63,14 @@ def http_json_request(
     req_headers = {"User-Agent": "Awesome-Stdlib/1.0", "Accept": "application/json"}
     if headers:
         req_headers.update(headers)
-    
+
     data_bytes = None
     if payload is not None:
         req_headers["Content-Type"] = "application/json"
         data_bytes = json.dumps(payload).encode("utf-8")
-        
+
     req = urllib.request.Request(url, data=data_bytes, headers=req_headers, method=method.upper())
-    
+
     try:
         with urllib.request.urlopen(req, timeout=timeout) as response:
             body = response.read().decode("utf-8")
